@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>शुभ विवाह आमंत्रण | Wedding Invitation</title>
+    <meta name="description" content="शुभ विवाह आमंत्रण - आप सपरिवार सादर आमंत्रित हैं">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Floating Petals Container -->
+    <div id="petalsContainer"></div>
+
+    <!-- ======================== HOME SCREEN ======================== -->
+    <div id="homeScreen" class="screen active">
+        <!-- Mandala Background -->
+        <div class="mandala-bg">
+            <img src="mandala_bg.png" alt="Mandala" class="mandala-img">
+        </div>
+
+        <!-- Main Floating Card -->
+        <div class="main-card" id="mainCard">
+            <div class="card-inner">
+                <!-- Top Ornament -->
+                <div class="card-ornament top-ornament">✦</div>
+
+                <!-- Ganesh Invocation -->
+                <h1 class="ganesh-title">|| श्री गणेशाय नमः ||</h1>
+
+                <!-- Decorative Line -->
+                <div class="decorative-line">
+                    <span class="line-left"></span>
+                    <span class="line-diamond">◆</span>
+                    <span class="line-right"></span>
+                </div>
+
+                <!-- Bride & Groom Image -->
+                <div class="couple-image-container">
+                    <img src="bride_groom_main.png" alt="Bride & Groom" class="couple-image">
+                    <div class="couple-glow"></div>
+                </div>
+
+                <!-- Names -->
+                <div class="names-container">
+                    <h2 class="bride-name">कु. रक्षा पाण्डेय</h2>
+                    <p class="names-connector">एवं</p>
+                    <h2 class="groom-name">चि. अमन चौबे</h2>
+                </div>
+
+                <!-- Invitation Text -->
+                <p class="invitation-text">आप सपरिवार सादर आमंत्रित हैं</p>
+
+                <!-- Decorative Line -->
+                <div class="decorative-line">
+                    <span class="line-left"></span>
+                    <span class="line-diamond">◆</span>
+                    <span class="line-right"></span>
+                </div>
+
+                <!-- Bottom Ornament -->
+                <div class="card-ornament bottom-ornament">✦</div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons" id="navButtons">
+            <button class="nav-btn" data-section="engagement" data-emoji="💍">
+                <span class="btn-emoji">💍</span>
+                <span class="btn-text">सगाई</span>
+                <div class="btn-glow"></div>
+                <div class="btn-particles"></div>
+            </button>
+            <button class="nav-btn" data-section="mehendi" data-emoji="🌿">
+                <span class="btn-emoji">🌿</span>
+                <span class="btn-text">मेहंदी</span>
+                <div class="btn-glow"></div>
+                <div class="btn-particles"></div>
+            </button>
+            <button class="nav-btn" data-section="haldi" data-emoji="💛">
+                <span class="btn-emoji">💛</span>
+                <span class="btn-text">हल्दी</span>
+                <div class="btn-glow"></div>
+                <div class="btn-particles"></div>
+            </button>
+            <button class="nav-btn" data-section="sangeet" data-emoji="🎶">
+                <span class="btn-emoji">🎶</span>
+                <span class="btn-text">संगीत</span>
+                <div class="btn-glow"></div>
+                <div class="btn-particles"></div>
+            </button>
+            <button class="nav-btn" data-section="wedding" data-emoji="🔥">
+                <span class="btn-emoji">🔥</span>
+                <span class="btn-text">विवाह</span>
+                <div class="btn-glow"></div>
+                <div class="btn-particles"></div>
+            </button>
+            <button class="nav-btn" data-section="reception" data-emoji="🎉">
+                <span class="btn-emoji">🎉</span>
+                <span class="btn-text">स्वागत समारोह</span>
+                <div class="btn-glow"></div>
+                <div class="btn-particles"></div>
+            </button>
+        </div>
+
+        <!-- Blessing Button -->
+        <button class="blessing-btn" id="blessingBtn">
+            <span class="blessing-icon">🙏</span>
+            <span class="blessing-text">आशीर्वाद दें</span>
+        </button>
+    </div>
+
+    <!-- ======================== SECTION SCREENS ======================== -->
+
+    <!-- ENGAGEMENT -->
+    <div id="engagement" class="screen section-screen" data-theme="engagement">
+        <div class="section-bg"></div>
+        <div class="section-particles"></div>
+        <button class="back-btn" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <div class="section-content">
+            <div class="section-scene">
+                <img src="engagement_scene.png" alt="Engagement" class="scene-image">
+                <div class="scene-overlay"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-emoji">💍</div>
+                <h2 class="section-title">सगाई समारोह</h2>
+                <div class="section-details">
+                    <div class="detail-row">
+                        <span class="detail-label">दिन:</span>
+                        <span class="detail-value">सोमवार</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">तारीख:</span>
+                        <span class="detail-value">04/05/2026</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">समय:</span>
+                        <span class="detail-value">दोपहर 02:00 बजे</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">स्थान:</span>
+                        <span class="detail-value">ऑप्शन लॉन (भेड़ाघाट रोड)</span>
+                    </div>
+                </div>
+                <div class="section-ornament">✦ ✦ ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEHENDI -->
+    <div id="mehendi" class="screen section-screen" data-theme="mehendi">
+        <div class="section-bg"></div>
+        <div class="section-particles"></div>
+        <button class="back-btn" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <div class="section-content">
+            <div class="section-scene">
+                <img src="mehendi_scene.png" alt="Mehendi" class="scene-image">
+                <div class="scene-overlay"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-emoji">🌿</div>
+                <h2 class="section-title">मेहंदी समारोह</h2>
+                <div class="section-details">
+                    <div class="detail-row">
+                        <span class="detail-label">दिन:</span>
+                        <span class="detail-value">सोमवार</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">तारीख:</span>
+                        <span class="detail-value">04/05/2026</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">समय:</span>
+                        <span class="detail-value">दोपहर 03:00 बजे</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">स्थान:</span>
+                        <span class="detail-value">ऑप्शन लॉन (भेड़ाघाट रोड)</span>
+                    </div>
+                </div>
+                <div class="section-ornament">✦ ✦ ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALDI -->
+    <div id="haldi" class="screen section-screen" data-theme="haldi">
+        <div class="section-bg"></div>
+        <div class="section-particles"></div>
+        <button class="back-btn" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <div class="section-content">
+            <div class="section-scene">
+                <img src="haldi_scene.png" alt="Haldi" class="scene-image">
+                <div class="scene-overlay"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-emoji">💛</div>
+                <h2 class="section-title">हल्दी समारोह</h2>
+                <div class="section-details">
+                    <div class="detail-row">
+                        <span class="detail-label">दिन:</span>
+                        <span class="detail-value">मंगलवार</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">तारीख:</span>
+                        <span class="detail-value">05/05/2026</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">समय:</span>
+                        <span class="detail-value">सुबह 10:00 बजे</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">स्थान:</span>
+                        <span class="detail-value">ऑप्शन लॉन (भेड़ाघाट रोड)</span>
+                    </div>
+                </div>
+                <div class="section-ornament">✦ ✦ ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SANGEET -->
+    <div id="sangeet" class="screen section-screen" data-theme="sangeet">
+        <div class="section-bg"></div>
+        <div class="section-particles"></div>
+        <button class="back-btn" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <div class="section-content">
+            <div class="section-scene">
+                <img src="sangeet_scene.png" alt="Sangeet" class="scene-image">
+                <div class="scene-overlay"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-emoji">🎶</div>
+                <h2 class="section-title">संगीत संध्या</h2>
+                <div class="section-details">
+                    <div class="detail-row">
+                        <span class="detail-label">दिन:</span>
+                        <span class="detail-value">सोमवार</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">तारीख:</span>
+                        <span class="detail-value">04/05/2026</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">समय:</span>
+                        <span class="detail-value">शाम 07:00 बजे</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">स्थान:</span>
+                        <span class="detail-value">ऑप्शन लॉन (भेड़ाघाट रोड)</span>
+                    </div>
+                </div>
+                <div class="section-ornament">✦ ✦ ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEDDING -->
+    <div id="wedding" class="screen section-screen" data-theme="wedding">
+        <div class="section-bg"></div>
+        <div class="section-particles"></div>
+        <div class="wedding-fire"></div>
+        <button class="back-btn" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <div class="section-content">
+            <div class="section-scene">
+                <img src="subh_vivah.webp" alt="विवाह समारोह" class="scene-image">
+                <div class="scene-overlay"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-emoji">🔥</div>
+                <h2 class="section-title">विवाह समारोह</h2>
+                <div class="section-details">
+                    <div class="detail-row">
+                        <span class="detail-label">दिन:</span>
+                        <span class="detail-value">मंगलवार</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">तारीख:</span>
+                        <span class="detail-value">05/05/2026</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">समय:</span>
+                        <span class="detail-value">रात्रि 09:00 बजे</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">स्थान:</span>
+                        <span class="detail-value">ऑप्शन लॉन (भेड़ाघाट रोड)</span>
+                    </div>
+                </div>
+                <div class="section-ornament">✦ ✦ ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECEPTION -->
+    <div id="reception" class="screen section-screen" data-theme="reception">
+        <div class="section-bg"></div>
+        <div class="section-particles"></div>
+        <div class="fireworks-container" id="fireworksContainer"></div>
+        <button class="back-btn" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <div class="section-content">
+            <div class="section-scene">
+                <img src="subh_swagat.png" alt="स्वागत समारोह" class="scene-image">
+                <div class="scene-overlay"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-emoji">🎉</div>
+                <h2 class="section-title">स्वागत समारोह</h2>
+                <div class="section-details">
+                    <div class="detail-row detail-row-full">
+                        <span class="detail-label">बारात स्वागतकर्ता:</span>
+                    </div>
+                    <div class="detail-row detail-row-full">
+                        <span class="detail-value">श्रीमती आभा पाण्डेय (नई दिल्ली)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">दिन:</span>
+                        <span class="detail-value">मंगलवार</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">तारीख:</span>
+                        <span class="detail-value">05/05/2026</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">समय:</span>
+                        <span class="detail-value">शाम 07:00 बजे</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">स्थान:</span>
+                        <span class="detail-value">ऑप्शन लॉन (भेड़ाघाट रोड)</span>
+                    </div>
+                </div>
+                <div class="section-ornament">✦ ✦ ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== BLESSING MODAL ======================== -->
+    <div id="blessingModal" class="blessing-modal">
+        <div class="blessing-petals" id="blessingPetals"></div>
+        <div class="blessing-content">
+            <div class="blessing-card">
+                <div class="blessing-ornament">🙏</div>
+                <p class="blessing-message">
+                    आपकी गरिमामयी उपस्थिति<br>
+                    हमारे लिए सौभाग्य होगी
+                </p>
+                <div class="blessing-ornament-bottom">✦</div>
+            </div>
+            <button class="blessing-close" id="blessingClose">वापस जाएं</button>
+        </div>
+    </div>
+
+    <!-- Transition Overlay -->
+    <div id="transitionOverlay" class="transition-overlay"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1897 @@
+/* ============================================
+   PREMIUM 3D HINDU WEDDING INVITATION
+   Design System & Styles
+   ============================================ */
+
+/* ============ CSS VARIABLES ============ */
+:root {
+    /* Primary Palette */
+    --maroon-deep: #3a0a0a;
+    --maroon: #6b1d1d;
+    --maroon-light: #8b2f2f;
+    --navy-deep: #0a0a2e;
+    --navy: #1a1a4e;
+    --gold: #d4a853;
+    --gold-light: #f0d68a;
+    --gold-bright: #ffd700;
+    --gold-dark: #b8860b;
+    --ivory: #fdf5e6;
+    --cream: #fff8e7;
+
+    /* Section Theme Colors */
+    --engagement-primary: #f5e6d3;
+    --engagement-accent: #d4a853;
+    --mehendi-primary: #0d5e2d;
+    --mehendi-accent: #2ecc71;
+    --haldi-primary: #f9a825;
+    --haldi-accent: #fff176;
+    --sangeet-primary: #4a148c;
+    --sangeet-accent: #ce93d8;
+    --wedding-primary: #b8860b;
+    --wedding-accent: #ffd700;
+    --reception-primary: #0d1b3e;
+    --reception-accent: #4fc3f7;
+
+    /* Typography */
+    --font-hindi: 'Noto Sans Devanagari', sans-serif;
+    --font-decorative: 'Playfair Display', serif;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============ RESET & BASE ============ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: var(--font-hindi);
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--navy-deep) 50%, var(--maroon-deep) 100%);
+    color: var(--gold-light);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============ PARTICLE CANVAS ============ */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ============ FLOATING PETALS ============ */
+#petalsContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    width: 20px;
+    height: 14px;
+    background: radial-gradient(ellipse, #e8998877, #d4685588);
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: petalFall linear infinite;
+    filter: blur(0.5px);
+}
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px) rotate(0deg) translateX(0);
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(calc(100vh + 20px)) rotate(720deg) translateX(100px);
+    }
+}
+
+/* ============ SCREENS ============ */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    perspective: 1200px;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============ HOME SCREEN ============ */
+#homeScreen {
+    justify-content: flex-start;
+    padding: var(--spacing-lg) var(--spacing-md);
+    overflow-y: auto;
+    overflow-x: hidden;
+    gap: var(--spacing-md);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#homeScreen::-webkit-scrollbar {
+    display: none;
+}
+
+/* ============ MANDALA BACKGROUND ============ */
+.mandala-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90vw, 500px);
+    height: min(90vw, 500px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    animation: mandalaRotate 60s linear infinite;
+}
+
+.mandala-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: sepia(0.3) hue-rotate(10deg) brightness(1.2);
+}
+
+@keyframes mandalaRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* ============ MAIN CARD ============ */
+.main-card {
+    position: relative;
+    z-index: 5;
+    width: min(92vw, 380px);
+    margin-top: var(--spacing-lg);
+    perspective: 1000px;
+    flex-shrink: 0;
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotateX(0deg) rotateY(0deg);
+    }
+
+    25% {
+        transform: translateY(-8px) rotateX(1deg) rotateY(-1deg);
+    }
+
+    50% {
+        transform: translateY(-14px) rotateX(0deg) rotateY(1deg);
+    }
+
+    75% {
+        transform: translateY(-6px) rotateX(-1deg) rotateY(0deg);
+    }
+}
+
+.card-inner {
+    background: linear-gradient(145deg,
+            rgba(106, 27, 27, 0.85) 0%,
+            rgba(58, 10, 10, 0.92) 30%,
+            rgba(26, 26, 78, 0.88) 70%,
+            rgba(58, 10, 10, 0.85) 100%);
+    border: 2px solid rgba(212, 168, 83, 0.5);
+    border-radius: 20px;
+    padding: var(--spacing-lg) var(--spacing-md);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 0 40px rgba(212, 168, 83, 0.15),
+        0 0 80px rgba(212, 168, 83, 0.08),
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 215, 0, 0.1);
+    transform-style: preserve-3d;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-inner::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 22px;
+    background: linear-gradient(45deg,
+            transparent 30%,
+            rgba(212, 168, 83, 0.3) 50%,
+            transparent 70%);
+    animation: cardShine 4s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes cardShine {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(100%);
+    }
+}
+
+/* ============ CARD ORNAMENTS ============ */
+.card-ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    opacity: 0.7;
+    animation: ornamentPulse 3s ease-in-out infinite;
+}
+
+@keyframes ornamentPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* ============ GANESH TITLE ============ */
+.ganesh-title {
+    text-align: center;
+    font-family: var(--font-hindi);
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg,
+            var(--gold-dark) 0%,
+            var(--gold-bright) 25%,
+            var(--gold-light) 50%,
+            var(--gold-bright) 75%,
+            var(--gold-dark) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShimmer 3s linear infinite;
+    text-shadow: none;
+    margin: var(--spacing-xs) 0;
+    letter-spacing: 2px;
+}
+
+@keyframes goldShimmer {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ============ DECORATIVE LINE ============ */
+.decorative-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-sm) 0;
+}
+
+.line-left,
+.line-right {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    max-width: 100px;
+}
+
+.line-diamond {
+    color: var(--gold);
+    font-size: 0.6rem;
+    animation: diamondPulse 2s ease-in-out infinite;
+}
+
+@keyframes diamondPulse {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.2) rotate(45deg);
+        opacity: 1;
+    }
+}
+
+/* ============ COUPLE IMAGE ============ */
+.couple-image-container {
+    text-align: center;
+    position: relative;
+    margin: var(--spacing-sm) 0;
+}
+
+.couple-image {
+    width: min(65%, 200px);
+    height: auto;
+    border-radius: 50%;
+    border: 3px solid rgba(212, 168, 83, 0.4);
+    box-shadow: 0 0 30px rgba(212, 168, 83, 0.2);
+    animation: coupleGlow 3s ease-in-out infinite;
+    object-fit: cover;
+    aspect-ratio: 1;
+}
+
+.couple-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(70%, 220px);
+    height: min(70%, 220px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 168, 83, 0.15), transparent 70%);
+    animation: glowPulse 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes coupleGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px rgba(212, 168, 83, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 50px rgba(212, 168, 83, 0.4);
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* ============ NAMES ============ */
+.names-container {
+    text-align: center;
+    margin: var(--spacing-sm) 0;
+}
+
+.bride-name,
+.groom-name {
+    font-family: var(--font-hindi);
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    font-weight: 700;
+    background: linear-gradient(135deg,
+            var(--gold-dark) 0%,
+            var(--gold-bright) 30%,
+            var(--gold-light) 50%,
+            var(--gold-bright) 70%,
+            var(--gold-dark) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShimmer 4s linear infinite;
+    margin: var(--spacing-xs) 0;
+}
+
+.names-connector {
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+    color: var(--gold);
+    opacity: 0.8;
+    font-weight: 400;
+    margin: var(--spacing-xs) 0;
+}
+
+/* ============ INVITATION TEXT ============ */
+.invitation-text {
+    text-align: center;
+    font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+    color: var(--gold-light);
+    font-weight: 400;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin: var(--spacing-xs) 0;
+}
+
+/* ============ NAVIGATION BUTTONS ============ */
+.nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-sm);
+    width: min(92vw, 380px);
+    z-index: 5;
+    flex-shrink: 0;
+    padding: 0 var(--spacing-xs);
+}
+
+.nav-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: var(--spacing-sm) var(--spacing-xs);
+    background: linear-gradient(145deg,
+            rgba(212, 168, 83, 0.12) 0%,
+            rgba(212, 168, 83, 0.06) 100%);
+    border: 1.5px solid rgba(212, 168, 83, 0.3);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    animation: btnFloat 3s ease-in-out infinite;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    min-height: 70px;
+}
+
+.nav-btn:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.nav-btn:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.nav-btn:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.nav-btn:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+.nav-btn:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+.nav-btn:nth-child(6) {
+    animation-delay: 1s;
+}
+
+@keyframes btnFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.btn-emoji {
+    font-size: 1.4rem;
+    filter: drop-shadow(0 0 6px rgba(212, 168, 83, 0.5));
+}
+
+.btn-text {
+    font-family: var(--font-hindi);
+    font-size: clamp(0.65rem, 2.5vw, 0.8rem);
+    color: var(--gold-light);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 168, 83, 0.3), transparent);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.nav-btn:hover .btn-glow,
+.nav-btn:active .btn-glow {
+    width: 150%;
+    height: 150%;
+}
+
+.nav-btn:hover,
+.nav-btn:active {
+    transform: translateY(-6px) scale(1.05);
+    border-color: rgba(212, 168, 83, 0.6);
+    box-shadow: 0 8px 30px rgba(212, 168, 83, 0.25);
+    background: linear-gradient(145deg,
+            rgba(212, 168, 83, 0.2) 0%,
+            rgba(212, 168, 83, 0.1) 100%);
+}
+
+.btn-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* ============ BLESSING BUTTON ============ */
+.blessing-btn {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: linear-gradient(145deg,
+            rgba(212, 168, 83, 0.15) 0%,
+            rgba(212, 168, 83, 0.08) 100%);
+    border: 1.5px solid rgba(212, 168, 83, 0.4);
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-family: var(--font-hindi);
+    font-size: clamp(0.85rem, 3vw, 1rem);
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: blessingPulse 3s ease-in-out infinite;
+    flex-shrink: 0;
+    margin-bottom: var(--spacing-md);
+}
+
+@keyframes blessingPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(212, 168, 83, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(212, 168, 83, 0.3);
+    }
+}
+
+.blessing-btn:hover,
+.blessing-btn:active {
+    transform: scale(1.05);
+    border-color: rgba(212, 168, 83, 0.7);
+    box-shadow: 0 0 40px rgba(212, 168, 83, 0.3);
+}
+
+.blessing-icon {
+    font-size: 1.2rem;
+}
+
+/* ============ SECTION SCREENS ============ */
+.section-screen {
+    background: var(--maroon-deep);
+    z-index: 20;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
+.section-screen::-webkit-scrollbar {
+    display: none;
+}
+
+/* Section Backgrounds */
+.section-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    transition: background 0.8s ease;
+}
+
+[data-theme="engagement"] .section-bg {
+    background: linear-gradient(145deg, #2a1810 0%, #4a2820 30%, #3a1a14 100%);
+}
+
+[data-theme="mehendi"] .section-bg {
+    background: linear-gradient(145deg, #0a2e1a 0%, #1a4e2e 30%, #0d3d20 100%);
+}
+
+[data-theme="haldi"] .section-bg {
+    background: linear-gradient(145deg, #3a2a00 0%, #5a4400 30%, #4a3500 100%);
+}
+
+[data-theme="sangeet"] .section-bg {
+    background: linear-gradient(145deg, #1a0a3e 0%, #2a1a5e 30%, #1e0e48 100%);
+}
+
+[data-theme="wedding"] .section-bg {
+    background: linear-gradient(145deg, #2a1a00 0%, #4a3000 30%, #3a2200 100%);
+}
+
+[data-theme="reception"] .section-bg {
+    background: linear-gradient(145deg, #050d1e 0%, #0d1b3e 30%, #091428 100%);
+}
+
+/* ============ BACK BUTTON ============ */
+.back-btn {
+    position: fixed;
+    top: var(--spacing-lg);
+    left: var(--spacing-md);
+    z-index: 30;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(212, 168, 83, 0.2), rgba(212, 168, 83, 0.1));
+    border: 1.5px solid rgba(212, 168, 83, 0.4);
+    border-radius: 50%;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.back-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.back-btn:hover,
+.back-btn:active {
+    transform: scale(1.1);
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.3);
+}
+
+/* ============ SECTION CONTENT ============ */
+.section-content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+/* Section Scene / Image */
+.section-scene {
+    width: min(92%, 420px);
+    aspect-ratio: 4/3;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(212, 168, 83, 0.1);
+    border: 2px solid rgba(212, 168, 83, 0.2);
+    animation: sceneAppear 0.8s ease-out 0.3s both;
+}
+
+@keyframes sceneAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.scene-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scene-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    pointer-events: none;
+}
+
+/* Section Card (Details) */
+.section-card {
+    width: 100%;
+    background: linear-gradient(145deg,
+            rgba(106, 27, 27, 0.7) 0%,
+            rgba(58, 10, 10, 0.8) 50%,
+            rgba(26, 26, 78, 0.7) 100%);
+    border: 1.5px solid rgba(212, 168, 83, 0.3);
+    border-radius: 20px;
+    padding: var(--spacing-lg) var(--spacing-md);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 215, 0, 0.1);
+    animation: cardAppear 0.8s ease-out 0.5s both;
+    text-align: center;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) rotateX(5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+    }
+}
+
+.section-emoji {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+    filter: drop-shadow(0 0 10px rgba(212, 168, 83, 0.4));
+    animation: emojiFloat 3s ease-in-out infinite;
+}
+
+@keyframes emojiFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.05);
+    }
+}
+
+.section-title {
+    font-family: var(--font-hindi);
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    font-weight: 700;
+    background: linear-gradient(135deg,
+            var(--gold-dark) 0%,
+            var(--gold-bright) 25%,
+            var(--gold-light) 50%,
+            var(--gold-bright) 75%,
+            var(--gold-dark) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShimmer 3s linear infinite;
+    margin-bottom: var(--spacing-md);
+}
+
+.section-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-md) 0;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+    animation: detailFadeIn 0.5s ease-out both;
+}
+
+.detail-row:nth-child(1) {
+    animation-delay: 0.6s;
+}
+
+.detail-row:nth-child(2) {
+    animation-delay: 0.7s;
+}
+
+.detail-row:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.detail-row:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+@keyframes detailFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.detail-label {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.detail-value {
+    color: var(--gold-light);
+    font-weight: 400;
+}
+
+.detail-row-full {
+    justify-content: center;
+}
+
+.section-ornament {
+    color: var(--gold);
+    font-size: 0.8rem;
+    opacity: 0.6;
+    letter-spacing: 8px;
+    margin-top: var(--spacing-sm);
+}
+
+/* ============ WEDDING MANDAP (CSS GENERATED - ENHANCED) ============ */
+.wedding-mandap {
+    background: linear-gradient(180deg, #1a0e00 0%, #3a2200 30%, #5a3800 60%, #3a2200 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+}
+
+/* Mandap ambient glow */
+.wedding-mandap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 50% 70%, rgba(255, 180, 50, 0.25), transparent 60%);
+    pointer-events: none;
+    animation: mandapGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes mandapGlow {
+    from {
+        opacity: 0.6;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Decorative arch */
+.wedding-mandap::after {
+    content: '';
+    position: absolute;
+    top: 8%;
+    left: 12%;
+    right: 12%;
+    height: 45%;
+    border: 3px solid rgba(212, 168, 83, 0.5);
+    border-bottom: none;
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.2), inset 0 0 20px rgba(212, 168, 83, 0.1);
+    animation: archAppear 0.8s ease-out 0.4s both;
+}
+
+@keyframes archAppear {
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+.mandap-pillars {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10%;
+    pointer-events: none;
+}
+
+.pillar {
+    width: 16px;
+    height: 85%;
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 40%, var(--gold-dark) 100%);
+    border-radius: 8px 8px 0 0;
+    align-self: flex-end;
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.4), inset 0 0 6px rgba(255, 255, 255, 0.2);
+    animation: pillarBuild 1s ease-out both;
+    position: relative;
+}
+
+/* Pillar decorative caps */
+.pillar::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -4px;
+    right: -4px;
+    height: 12px;
+    background: var(--gold-bright);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Garland on pillars */
+.pillar::after {
+    content: '❀';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: #ff9800;
+    animation: garlandSway 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 4px rgba(255, 152, 0, 0.6));
+}
+
+@keyframes garlandSway {
+
+    0%,
+    100% {
+        transform: translateX(-50%) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateX(-50%) rotate(5deg);
+    }
+}
+
+.pillar.left {
+    animation-delay: 0.3s;
+}
+
+.pillar.right {
+    animation-delay: 0.5s;
+}
+
+@keyframes pillarBuild {
+    from {
+        height: 0;
+        opacity: 0;
+    }
+
+    to {
+        height: 85%;
+        opacity: 1;
+    }
+}
+
+.mandap-top {
+    position: absolute;
+    top: 10%;
+    left: 6%;
+    right: 6%;
+    height: 10px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--gold), var(--gold-bright), var(--gold-dark));
+    border-radius: 5px;
+    box-shadow: 0 0 25px rgba(212, 168, 83, 0.5), 0 4px 15px rgba(0, 0, 0, 0.3);
+    animation: topAppear 0.5s ease-out 0.7s both;
+}
+
+/* Marigold garland hanging from top */
+.mandap-top::after {
+    content: '❁ ❁ ❁ ❁ ❁';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: #ff9800;
+    letter-spacing: 6px;
+    filter: drop-shadow(0 2px 4px rgba(255, 152, 0, 0.5));
+    animation: garlandHang 3s ease-in-out infinite;
+}
+
+@keyframes garlandHang {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(3px);
+    }
+}
+
+@keyframes topAppear {
+    from {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+/* Sacred Fire - Enhanced */
+.sacred-fire {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 70px;
+    z-index: 2;
+}
+
+.fire-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 14px;
+    background: linear-gradient(135deg, var(--gold-dark), #8b4513);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(139, 69, 19, 0.5);
+}
+
+/* Fire glow on ground */
+.fire-base::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: -15px;
+    right: -15px;
+    height: 20px;
+    background: radial-gradient(ellipse, rgba(255, 120, 0, 0.4), transparent);
+    border-radius: 50%;
+    animation: fireGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes fireGlow {
+    from {
+        opacity: 0.5;
+        transform: scaleX(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1.1);
+    }
+}
+
+.flame {
+    position: absolute;
+    bottom: 8px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.flame.f1 {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 45px;
+    background: linear-gradient(0deg, #ff4400, #ff8800, #ffcc00, #fff8e1);
+    animation: flameFlicker1 0.8s ease-in-out infinite alternate;
+    box-shadow: 0 0 15px rgba(255, 100, 0, 0.6), 0 0 30px rgba(255, 200, 0, 0.3);
+}
+
+.flame.f2 {
+    left: 25%;
+    width: 16px;
+    height: 32px;
+    background: linear-gradient(0deg, #ff3300, #ff7700, #ffcc00, #ffee99);
+    animation: flameFlicker2 0.6s ease-in-out infinite alternate;
+    box-shadow: 0 0 10px rgba(255, 100, 0, 0.4);
+}
+
+.flame.f3 {
+    right: 25%;
+    width: 16px;
+    height: 32px;
+    background: linear-gradient(0deg, #ff3300, #ff7700, #ffcc00, #ffee99);
+    animation: flameFlicker3 0.7s ease-in-out infinite alternate;
+    box-shadow: 0 0 10px rgba(255, 100, 0, 0.4);
+}
+
+@keyframes flameFlicker1 {
+    from {
+        height: 38px;
+        opacity: 0.9;
+    }
+
+    to {
+        height: 50px;
+        opacity: 1;
+    }
+}
+
+@keyframes flameFlicker2 {
+    from {
+        height: 26px;
+        transform: translateX(-3px) rotate(-8deg);
+    }
+
+    to {
+        height: 36px;
+        transform: translateX(3px) rotate(8deg);
+    }
+}
+
+@keyframes flameFlicker3 {
+    from {
+        height: 28px;
+        transform: translateX(3px) rotate(8deg);
+    }
+
+    to {
+        height: 38px;
+        transform: translateX(-3px) rotate(-8deg);
+    }
+}
+
+/* ============ RECEPTION NIGHT SKY (ENHANCED) ============ */
+.reception-night {
+    background: linear-gradient(180deg, #010510 0%, #050d28 25%, #0a1a3e 50%, #132860 75%, #1a3570 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Moon */
+.reception-night::before {
+    content: '';
+    position: absolute;
+    top: 8%;
+    right: 15%;
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle at 40% 40%, #fff8e1, #ffe082, #ffcc00);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 224, 130, 0.6), 0 0 50px rgba(255, 224, 130, 0.3), 0 0 80px rgba(255, 224, 130, 0.15);
+    animation: moonGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+    from {
+        box-shadow: 0 0 20px rgba(255, 224, 130, 0.5), 0 0 50px rgba(255, 224, 130, 0.2);
+    }
+
+    to {
+        box-shadow: 0 0 30px rgba(255, 224, 130, 0.7), 0 0 60px rgba(255, 224, 130, 0.4), 0 0 100px rgba(255, 224, 130, 0.15);
+    }
+}
+
+/* City silhouette at bottom */
+.reception-night::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20%;
+    background:
+        linear-gradient(0deg, #050510 0%, transparent 100%),
+        linear-gradient(90deg,
+            transparent 5%, #0a0a1a 5%, #0a0a1a 8%, transparent 8%,
+            transparent 15%, #0a0a1a 15%, #0a0a1a 20%, transparent 20%,
+            transparent 35%, #0a0a1a 35%, #0a0a1a 38%, transparent 38%,
+            transparent 55%, #0a0a1a 55%, #0a0a1a 62%, transparent 62%,
+            transparent 75%, #0a0a1a 75%, #0a0a1a 78%, transparent 78%,
+            transparent 88%, #0a0a1a 88%, #0a0a1a 95%, transparent 95%);
+}
+
+.night-sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+    animation: starTwinkle 2s ease-in-out infinite;
+}
+
+.star.s1 {
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+    width: 2px;
+    height: 2px;
+}
+
+.star.s2 {
+    top: 15%;
+    left: 70%;
+    animation-delay: 0.3s;
+}
+
+.star.s3 {
+    top: 25%;
+    left: 40%;
+    animation-delay: 0.6s;
+    width: 4px;
+    height: 4px;
+}
+
+.star.s4 {
+    top: 8%;
+    left: 85%;
+    animation-delay: 0.9s;
+}
+
+.star.s5 {
+    top: 30%;
+    left: 15%;
+    animation-delay: 1.2s;
+    width: 2px;
+    height: 2px;
+}
+
+.star.s6 {
+    top: 5%;
+    left: 55%;
+    animation-delay: 1.5s;
+}
+
+.star.s7 {
+    top: 20%;
+    left: 30%;
+    animation-delay: 0.4s;
+    width: 4px;
+    height: 4px;
+}
+
+.star.s8 {
+    top: 12%;
+    left: 60%;
+    animation-delay: 0.8s;
+}
+
+/* Shooting star */
+.star.s1::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), transparent);
+    transform: rotate(-30deg);
+    transform-origin: left;
+    animation: shootingStar 6s ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes shootingStar {
+
+    0%,
+    90%,
+    100% {
+        opacity: 0;
+        transform: rotate(-30deg) translateX(0);
+    }
+
+    92% {
+        opacity: 1;
+    }
+
+    95% {
+        opacity: 1;
+        transform: rotate(-30deg) translateX(80px);
+    }
+
+    96% {
+        opacity: 0;
+        transform: rotate(-30deg) translateX(100px);
+    }
+}
+
+@keyframes starTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Fireworks Container */
+.fireworks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: fireworkBurst 1.5s ease-out forwards;
+}
+
+@keyframes fireworkBurst {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* ============ BLESSING MODAL ============ */
+.blessing-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 5, 15, 0.95);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s ease;
+}
+
+.blessing-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.blessing-petals {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.blessing-petal {
+    position: absolute;
+    width: 15px;
+    height: 10px;
+    background: radial-gradient(ellipse, #ff6b8a88, #e6466688);
+    border-radius: 50% 0 50% 0;
+    animation: blessingPetalFall 4s linear infinite;
+}
+
+@keyframes blessingPetalFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(calc(100vh + 20px)) rotate(540deg);
+        opacity: 0;
+    }
+}
+
+.blessing-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    animation: blessingAppear 0.8s ease-out 0.3s both;
+}
+
+@keyframes blessingAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.blessing-card {
+    background: linear-gradient(145deg,
+            rgba(106, 27, 27, 0.8) 0%,
+            rgba(58, 10, 10, 0.9) 100%);
+    border: 2px solid rgba(212, 168, 83, 0.4);
+    border-radius: 20px;
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 0 60px rgba(212, 168, 83, 0.15),
+        0 20px 60px rgba(0, 0, 0, 0.5);
+    margin: 0 var(--spacing-md);
+}
+
+.blessing-ornament {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+    animation: ornamentPulse 2s ease-in-out infinite;
+}
+
+.blessing-ornament-bottom {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-top: var(--spacing-md);
+    opacity: 0.7;
+}
+
+.blessing-message {
+    font-family: var(--font-hindi);
+    font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.8;
+    background: linear-gradient(135deg,
+            var(--gold-dark) 0%,
+            var(--gold-bright) 25%,
+            var(--gold-light) 50%,
+            var(--gold-bright) 75%,
+            var(--gold-dark) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShimmer 3s linear infinite;
+}
+
+.blessing-close {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-sm) var(--spacing-xl);
+    background: linear-gradient(145deg, rgba(212, 168, 83, 0.15), rgba(212, 168, 83, 0.08));
+    border: 1.5px solid rgba(212, 168, 83, 0.4);
+    border-radius: 25px;
+    color: var(--gold-light);
+    font-family: var(--font-hindi);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+}
+
+.blessing-close:hover {
+    transform: scale(1.05);
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.2);
+}
+
+/* ============ TRANSITION OVERLAY ============ */
+.transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at center, rgba(212, 168, 83, 0.3), transparent 70%);
+    transition: opacity 0.4s ease;
+}
+
+.transition-overlay.active {
+    opacity: 1;
+}
+
+/* ============ SECTION PARTICLES ============ */
+.section-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.section-particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: sectionParticleFloat linear infinite;
+}
+
+@keyframes sectionParticleFloat {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+        transform: translateY(80vh) scale(1);
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-20px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* ============ SECTION-SPECIFIC PARTICLES ============ */
+[data-theme="engagement"] .section-particle {
+    background: radial-gradient(circle, rgba(212, 168, 83, 0.8), rgba(212, 168, 83, 0.2));
+}
+
+[data-theme="mehendi"] .section-particle {
+    background: radial-gradient(circle, rgba(46, 204, 113, 0.8), rgba(46, 204, 113, 0.2));
+}
+
+[data-theme="haldi"] .section-particle {
+    background: radial-gradient(circle, rgba(249, 168, 37, 0.8), rgba(255, 241, 118, 0.2));
+}
+
+[data-theme="sangeet"] .section-particle {
+    background: radial-gradient(circle, rgba(206, 147, 216, 0.8), rgba(156, 39, 176, 0.2));
+}
+
+[data-theme="wedding"] .section-particle {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.8), rgba(184, 134, 11, 0.2));
+}
+
+[data-theme="reception"] .section-particle {
+    background: radial-gradient(circle, rgba(79, 195, 247, 0.8), rgba(79, 195, 247, 0.2));
+}
+
+/* ============ RESPONSIVE ============ */
+
+/* Small phones */
+@media (max-width: 360px) {
+    .main-card {
+        width: 95vw;
+    }
+
+    .nav-buttons {
+        width: 95vw;
+        gap: 6px;
+    }
+
+    .nav-btn {
+        min-height: 60px;
+        padding: 6px 4px;
+    }
+
+    .btn-emoji {
+        font-size: 1.2rem;
+    }
+
+    .ganesh-title {
+        font-size: 1rem;
+    }
+
+    .bride-name,
+    .groom-name {
+        font-size: 1.1rem;
+    }
+}
+
+/* Tablets / landscape */
+@media (min-width: 768px) {
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #homeScreen {
+        max-width: 100%;
+    }
+
+    .section-screen {
+        max-width: 100%;
+    }
+
+    .section-content {
+        max-width: 520px;
+    }
+
+    .section-scene {
+        width: min(90%, 460px);
+    }
+
+    .section-card {
+        max-width: 480px;
+    }
+
+    .blessing-modal {
+        max-width: 100%;
+    }
+
+    .main-card {
+        width: min(85vw, 420px);
+    }
+
+    .nav-buttons {
+        width: min(85vw, 420px);
+    }
+}
+
+/* Large desktop */
+@media (min-width: 1200px) {
+    .section-content {
+        max-width: 600px;
+    }
+
+    .section-scene {
+        width: min(90%, 520px);
+    }
+
+    .section-card {
+        max-width: 540px;
+    }
+
+    .back-btn {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* ============ ENTRANCE ANIMATIONS ============ */
+.screen.active .main-card {
+    animation: cardEntrance 1s ease-out, cardFloat 4s ease-in-out 1s infinite;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.7) translateY(50px) rotateX(15deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotateX(0deg);
+    }
+}
+
+.screen.active .nav-btn {
+    animation: btnEntrance 0.6s ease-out both, btnFloat 3s ease-in-out 1s infinite;
+}
+
+.screen.active .nav-btn:nth-child(1) {
+    animation-delay: 0.3s, 1.3s;
+}
+
+.screen.active .nav-btn:nth-child(2) {
+    animation-delay: 0.4s, 1.4s;
+}
+
+.screen.active .nav-btn:nth-child(3) {
+    animation-delay: 0.5s, 1.5s;
+}
+
+.screen.active .nav-btn:nth-child(4) {
+    animation-delay: 0.6s, 1.6s;
+}
+
+.screen.active .nav-btn:nth-child(5) {
+    animation-delay: 0.7s, 1.7s;
+}
+
+.screen.active .nav-btn:nth-child(6) {
+    animation-delay: 0.8s, 1.8s;
+}
+
+@keyframes btnEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.screen.active .blessing-btn {
+    animation: blessingEntrance 0.6s ease-out 1s both, blessingPulse 3s ease-in-out 1.6s infinite;
+}
+
+@keyframes blessingEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============ SECTION TRANSITION ============ */
+.section-screen.entering {
+    animation: sectionZoomIn 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.section-screen.exiting {
+    animation: sectionZoomOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes sectionZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes sectionZoomOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.3);
+        filter: blur(10px);
+    }
+}
+
+/* ============ SWIRL PARTICLES (Transition) ============ */
+.swirl-particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 55;
+    animation: swirlAnim 0.7s ease-out forwards;
+}
+
+@keyframes swirlAnim {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ============ SMOOTH SCROLLBAR ============ */
+* {
+    scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
